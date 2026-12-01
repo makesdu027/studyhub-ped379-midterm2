@@ -1,0 +1,28 @@
+{
+  "course": "PED 379 — Web Programming",
+  "assignment": "Midterm 2 Project",
+  "section": "03",
+  "contactEmail": "240116027@sdu.edu.kz",
+  "links": {
+    "canva": "https://canva.link/bljngs3vaw0ktv7",
+    "github": "https://github.com/makesdu027/studyhub-ped379-midterm2",
+    "liveApp": "https://studyhub-ped379.pages.dev"
+  },
+  "members": [
+    {
+      "name": "Meiirzhan Kuantay",
+      "id": "240116027",
+      "responsibility": "Semantic HTML5, Vanilla JS & Open Library API Lead (AI-assisted drafting, student-verified)"
+    },
+    {
+      "name": "Aidar Aubenov",
+      "id": "240116033",
+      "responsibility": "Canva Design & Responsive CSS3 Lead (AI-assisted drafting, student-verified)"
+    },
+    {
+      "name": "Miras Kadyrkhan",
+      "id": "240116074",
+      "responsibility": "QA Testing, Debugging & Documentation Lead (AI-assisted drafting, team-coordinated)"
+    }
+  ]
+}

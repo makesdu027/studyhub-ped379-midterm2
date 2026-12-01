@@ -1,0 +1,24 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment and secret files (none should ever be committed)
+.env
+.env.*
+
+# Logs, caches, archives, and temporary directories
+*.log
+*.zip
+*.pyc
+__pycache__/
+node_modules/
+dist/
+tmp/

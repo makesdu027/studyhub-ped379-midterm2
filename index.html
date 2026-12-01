@@ -1,0 +1,608 @@
+<!--
+  Student Names: Meiirzhan Kuantay, Aidar Aubenov, Miras Kadyrkhan
+  Student IDs: 240116027, 240116033, 240116074
+  Course: PED 379 — Web Programming
+  Section: 03
+  Assignment: Midterm 2 Project
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyHub helps university, school, and independent learners discover curated study guides, search live academic books via the Open Library REST API, and organize a personal study queue.">
+  <title>StudyHub — Academic Resource Discovery &amp; Study Planner</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/studyhub-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#overview" aria-label="StudyHub home">
+        <span class="brand-name">StudyHub</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+        <span class="menu-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="#overview">Overview</a></li>
+          <li><a class="nav-link" href="#resources">Explore</a></li>
+          <li><a class="nav-link" href="#api-explorer">Books</a></li>
+          <li>
+            <a class="nav-link nav-link-queue" href="#study-queue">
+              Study Queue
+              <span class="nav-badge" id="nav-queue-count" aria-label="Items in study queue">0</span>
+            </a>
+          </li>
+          <li><a class="nav-link" href="#features">About</a></li>
+          <li><a class="nav-link" href="#contact">Suggest</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section (Canva Desktop Desk Composition / Clean Mobile Cream Hero) -->
+    <section class="hero-section" id="overview" aria-labelledby="hero-heading">
+      <img
+        class="hero-bg-image"
+        src="assets/images/hero-desk-canva.jpg"
+        alt="Warm sunlit study desk with a dark green lamp, potted plant, stacked hardcover books, open notebook, and laptop"
+        width="1440"
+        height="810"
+      >
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <h1 id="hero-heading">Make every study session count.</h1>
+          <p class="hero-lead">
+            Curated resources, personalised tools and everything you need to succeed.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#resources" id="hero-primary-cta">Explore resources</a>
+            <a class="btn btn-secondary" href="#study-queue" id="hero-secondary-cta">Build your study queue</a>
+          </div>
+
+          <dl class="hero-metrics" aria-label="Platform capabilities overview">
+            <div class="metric-item">
+              <dt>Guides</dt>
+              <dd id="metric-guides-count">9 Guides</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Catalog</dt>
+              <dd id="metric-api-status">Open Library API</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Queue</dt>
+              <dd id="metric-queue-count">0 Saved</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discovery Workspace (Floating Search Bar + 2-Column Curated Guides & Discover by Book) -->
+    <section class="discovery-section" id="discovery" aria-label="Learning resource discovery">
+      <div class="container">
+        <!-- Floating Search & Category Filter Dock (Overlaps Hero seam on Desktop) -->
+        <div class="search-dock" role="region" aria-label="Study guide search and category filters">
+          <div class="search-dock-input-wrap">
+            <svg class="search-dock-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label class="sr-only" for="resource-search-input">Search topics, subjects and resources</label>
+            <input
+              type="search"
+              id="resource-search-input"
+              class="search-dock-input"
+              placeholder="Search topics, subjects and resources"
+              autocomplete="off"
+            >
+            <button type="button" class="btn btn-ghost btn-sm search-reset-btn" id="resource-clear-btn">Reset</button>
+          </div>
+
+          <p class="mobile-filter-label">Browse by category</p>
+
+          <div class="filter-pills" role="group" aria-label="Filter study guides by academic category">
+            <button type="button" class="filter-pill is-active" data-category="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-category="Computer Science" aria-pressed="false">Computer Science</button>
+            <button type="button" class="filter-pill" data-category="Mathematics" aria-pressed="false">Mathematics</button>
+            <button type="button" class="filter-pill" data-category="Natural Sciences" aria-pressed="false">Sciences</button>
+            <button type="button" class="filter-pill" data-category="Humanities" aria-pressed="false">Humanities</button>
+            <button type="button" class="filter-pill" data-category="Study Skills" aria-pressed="false">Skills</button>
+            <a class="filter-pill filter-pill-accent" href="#api-explorer">Live API</a>
+          </div>
+        </div>
+
+        <div class="discovery-grid">
+          <!-- Left Panel: Curated Learning Guides -->
+          <section class="discovery-panel" id="resources" aria-labelledby="resources-heading">
+            <header class="panel-header">
+              <div>
+                <h2 id="resources-heading">Curated learning guides</h2>
+                <p class="panel-subtitle" id="resource-results-count" aria-live="polite">
+                  Showing 9 of 9 curated guides
+                </p>
+              </div>
+              <div class="panel-header-actions">
+                <span class="source-pill" aria-label="Data origin indicator">Local Sample Guides</span>
+                <button type="button" class="panel-view-link" id="resources-view-all-btn">View all</button>
+              </div>
+            </header>
+
+            <div class="resources-grid" id="resources-grid"></div>
+
+            <div class="state-card is-hidden" id="resources-empty-state" role="status" aria-live="polite">
+              <h3>No curated guides matched your filter</h3>
+              <p>Try a broader keyword or clear the selected subject category.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="resources-empty-reset">Show All Guides</button>
+            </div>
+          </section>
+
+          <!-- Right Panel: Discover by Book (Live Open Library REST API) -->
+          <section class="discovery-panel" id="api-explorer" aria-labelledby="api-heading">
+            <header class="panel-header">
+              <div>
+                <h2 id="api-heading">Discover by book</h2>
+                <p class="panel-subtitle">Live Open Library REST API catalog</p>
+              </div>
+              <div class="panel-header-actions">
+                <span class="source-pill source-pill-live" aria-label="Live API source badge">Live JSON</span>
+                <button type="button" class="panel-view-link" id="api-view-all-btn">View all (12)</button>
+              </div>
+            </header>
+
+            <form class="api-search-form" id="api-search-form" novalidate>
+              <div class="api-field api-field-query">
+                <label class="sr-only" for="api-query-input">Book title, topic, or author</label>
+                <input
+                  type="text"
+                  id="api-query-input"
+                  name="query"
+                  class="text-input"
+                  value="data structures"
+                  placeholder="Search books, authors, or subjects..."
+                  autocomplete="off"
+                >
+                <p class="field-error" id="api-query-error" role="alert" aria-live="polite"></p>
+              </div>
+
+              <div class="api-field">
+                <label class="sr-only" for="api-subject-select">Academic subject</label>
+                <select id="api-subject-select" name="subject" class="text-input">
+                  <option value="all">All Subjects</option>
+                  <option value="computer science">Computer Science</option>
+                  <option value="mathematics">Mathematics</option>
+                  <option value="physics">Physics</option>
+                  <option value="biology">Biology</option>
+                  <option value="history">History</option>
+                  <option value="economics">Economics</option>
+                </select>
+              </div>
+
+              <div class="api-field">
+                <label class="sr-only" for="api-limit-select">Results per search</label>
+                <select id="api-limit-select" name="limit" class="text-input">
+                  <option value="6" selected>6 books</option>
+                  <option value="9">9 books</option>
+                  <option value="12">12 books</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-sm api-submit-btn" id="api-submit-btn">Search</button>
+            </form>
+
+            <div class="api-quick-bar">
+              <div class="quick-topics" role="group" aria-label="Suggested academic API searches">
+                <button type="button" class="chip-btn" data-api-topic="data structures">Data Structures</button>
+                <button type="button" class="chip-btn" data-api-topic="linear algebra">Linear Algebra</button>
+                <button type="button" class="chip-btn" data-api-topic="organic chemistry">Chemistry</button>
+                <button type="button" class="chip-btn" data-api-topic="zxq998877notfound" title="Demonstrates the empty-result API state">Test Empty</button>
+              </div>
+
+              <button type="button" class="btn btn-outline-danger btn-xs" id="api-simulate-error-btn">
+                Simulate Error
+              </button>
+            </div>
+
+            <!-- Live Request Telemetry Bar -->
+            <div class="api-telemetry" aria-live="polite">
+              <div class="telemetry-item">
+                <span class="telemetry-label">State:</span>
+                <span class="status-badge status-idle" id="api-state-badge">Ready</span>
+              </div>
+              <div class="telemetry-item telemetry-url">
+                <span class="telemetry-label">API:</span>
+                <code id="api-endpoint-display">https://openlibrary.org/search.json?q=data+structures&amp;limit=6</code>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">Matches:</span>
+                <strong id="api-total-found">&mdash;</strong>
+              </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="api-loading-state is-hidden" id="api-loading-state" role="status" aria-live="polite">
+              <div class="loading-banner">
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Fetching live academic records from Open Library&hellip;</span>
+              </div>
+              <div class="skeleton-grid" aria-hidden="true">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+              </div>
+            </div>
+
+            <!-- Error State -->
+            <div class="state-card state-card-error is-hidden" id="api-error-state" role="alert" aria-live="assertive">
+              <h3>Unable to load live catalog data</h3>
+              <p id="api-error-message">A network error prevented connecting to Open Library.</p>
+              <div class="state-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="api-retry-btn">Retry Request</button>
+              </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="state-card is-hidden" id="api-empty-state" role="status" aria-live="polite">
+              <h3>No books matched your search</h3>
+              <p id="api-empty-message">Open Library returned 0 works for this query. Try simpler keywords or reset to a suggested subject.</p>
+              <div class="state-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="api-empty-reset-btn">Load Suggested Books</button>
+              </div>
+            </div>
+
+            <!-- Success Results Grid -->
+            <div class="api-results-grid" id="api-results-grid" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Personal Study Queue Section -->
+    <section class="section" id="study-queue" aria-labelledby="queue-heading">
+      <div class="container">
+        <header class="section-header section-header-row">
+          <div>
+            <p class="eyebrow">Interactive Study Planner</p>
+            <h2 id="queue-heading">Personal study queue</h2>
+            <p class="section-description">
+              Bookmark guides or live API textbooks here to organize your week. Saved in browser <code>localStorage</code> only (no external server account).
+            </p>
+          </div>
+          <div class="queue-summary-box" aria-live="polite">
+            <span class="queue-progress-text" id="queue-progress-text">0 of 0 completed</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="queue-progress-bar"></div>
+            </div>
+          </div>
+        </header>
+
+        <div class="queue-toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter study queue items">
+            <button type="button" class="filter-pill is-active" data-queue-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-queue-filter="pending" aria-pressed="false">To Study</button>
+            <button type="button" class="filter-pill" data-queue-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+
+          <div class="queue-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="queue-clear-btn">Clear Queue</button>
+          </div>
+        </div>
+
+        <p class="sr-only" id="queue-status-announcement" aria-live="polite"></p>
+
+        <ul class="queue-list" id="queue-list"></ul>
+
+        <div class="state-card" id="queue-empty-state">
+          <h3>Your study queue is currently empty</h3>
+          <p>Save any curated study guide or live Open Library book above to start building your study plan.</p>
+          <div class="state-actions">
+            <a class="btn btn-secondary btn-sm" href="#resources">Browse Guides</a>
+            <a class="btn btn-primary btn-sm" href="#api-explorer">Search Live Books</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Core Benefits Section -->
+    <section class="section section-subtle" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="eyebrow">Focused learning, anywhere you are</p>
+          <h2 id="features-heading">Built to solve fragmented academic research</h2>
+          <p class="section-description">
+            A calm workspace designed to help university, school, and independent learners discover credible resources and stay organised on desktop and mobile.
+          </p>
+        </header>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3>Instant Guide Filtering</h3>
+            <p>Search curated academic summaries by keyword or filter across five core disciplines without page reloads.</p>
+            <a class="text-link" href="#resources">Filter study guides &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-sage" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3>Live Open Library Catalog</h3>
+            <p>Query real published textbooks and monographs via <code>fetch()</code> and inspect authors, editions, and years.</p>
+            <a class="text-link" href="#api-explorer">Open live catalog &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon feature-icon-terracotta" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 11 12 14 22 4"></polyline>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+              </svg>
+            </div>
+            <h3>Personal Study Queue</h3>
+            <p>Save guides or live API books into a persistent browser reading list and track completed milestones.</p>
+            <a class="text-link" href="#study-queue">View your queue &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>Accessible &amp; Validated</h3>
+            <p>Keyboard-friendly navigation, screen-reader live regions, and custom JavaScript validation with clear error recovery.</p>
+            <a class="text-link" href="#contact">Suggest a resource &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Validated Form Section -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-layout">
+        <div class="contact-intro">
+          <p class="eyebrow">Community Contribution &amp; Support</p>
+          <h2 id="contact-heading">Suggest a learning resource or ask a study question</h2>
+          <p class="section-description">
+            Help expand StudyHub&rsquo;s academic directory or ask for guidance locating open textbooks for a course.
+          </p>
+
+          <aside class="transparency-box" aria-label="Form submission data notice">
+            <h3>Client-Side Submission Notice</h3>
+            <p>
+              This application runs strictly on HTML5, CSS3, and Vanilla ES6+ JavaScript without a backend server. Submitting this form runs full client-side validation and displays an interactive summary preview locally in your browser without transmitting or storing personal data on a remote server.
+            </p>
+          </aside>
+
+          <ul class="validation-checklist" aria-label="Validation checks demonstrated">
+            <li>Required field checks and trimmed input rules</li>
+            <li>Email format pattern verification</li>
+            <li>Minimum and maximum character length rules</li>
+            <li>Accessible inline errors and confirmation feedback</li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form id="resource-suggestion-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="contact-name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="fullName"
+                  class="text-input"
+                  placeholder="e.g., Amina Kassym"
+                  maxlength="80"
+                  aria-describedby="contact-name-error"
+                  aria-invalid="false"
+                >
+                <p class="field-error" id="contact-name-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  class="text-input"
+                  placeholder="student@university.edu"
+                  maxlength="120"
+                  aria-describedby="contact-email-error"
+                  aria-invalid="false"
+                >
+                <p class="field-error" id="contact-email-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-category">Subject category <span class="required-mark" aria-hidden="true">*</span></label>
+                <select
+                  id="contact-category"
+                  name="category"
+                  class="text-input"
+                  aria-describedby="contact-category-error"
+                  aria-invalid="false"
+                >
+                  <option value="">Select a discipline...</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Natural Sciences">Natural Sciences</option>
+                  <option value="Humanities">Humanities</option>
+                  <option value="Study Skills">Study Skills</option>
+                </select>
+                <p class="field-error" id="contact-category-error" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-type">Submission type <span class="required-mark" aria-hidden="true">*</span></label>
+                <select
+                  id="contact-type"
+                  name="submissionType"
+                  class="text-input"
+                  aria-describedby="contact-type-error"
+                  aria-invalid="false"
+                >
+                  <option value="">Choose an option...</option>
+                  <option value="Recommend a Textbook">Recommend a Textbook</option>
+                  <option value="Suggest a Study Guide">Suggest a Study Guide</option>
+                  <option value="Study Advisor Question">Study Advisor Question</option>
+                  <option value="Accessibility / UI Feedback">Accessibility / UI Feedback</option>
+                </select>
+                <p class="field-error" id="contact-type-error" role="alert"></p>
+              </div>
+
+              <div class="form-field form-field-full">
+                <div class="label-row">
+                  <label for="contact-message">Resource details or question <span class="required-mark" aria-hidden="true">*</span></label>
+                  <span class="char-counter" id="contact-message-counter">0 / 600</span>
+                </div>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  class="text-input text-area"
+                  placeholder="Include the topic, course level, or open resource details (minimum 15 characters)..."
+                  maxlength="600"
+                  aria-describedby="contact-message-error"
+                  aria-invalid="false"
+                ></textarea>
+                <p class="field-error" id="contact-message-error" role="alert"></p>
+              </div>
+
+              <div class="form-field form-field-full">
+                <label class="checkbox-label" for="contact-consent">
+                  <input
+                    type="checkbox"
+                    id="contact-consent"
+                    name="consent"
+                    aria-describedby="contact-consent-error"
+                    aria-invalid="false"
+                  >
+                  <span>I understand this Midterm 2 frontend prototype validates and previews my submission locally without saving data to an external database.</span>
+                </label>
+                <p class="field-error" id="contact-consent-error" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="contact-submit-btn">Validate &amp; Preview Submission</button>
+              <button type="button" class="btn btn-ghost" id="contact-reset-btn">Clear Form</button>
+            </div>
+          </form>
+
+          <div class="form-success-card is-hidden" id="form-success-card" role="status" aria-live="polite" tabindex="-1">
+            <div class="success-header">
+              <span class="success-icon" aria-hidden="true">&#10003;</span>
+              <div>
+                <h3>Submission validated locally</h3>
+                <p>No backend server is connected; below is your validated local submission summary.</p>
+              </div>
+            </div>
+            <dl class="submission-summary" id="submission-summary-list"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a class="brand footer-brand" href="#overview">
+          <span class="brand-name">StudyHub</span>
+        </a>
+        <p>
+          An academic resource discovery and study planning platform built with semantic HTML5, external CSS3, and Vanilla ES6+ JavaScript.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#resources">Curated learning guides</a></li>
+          <li><a href="#api-explorer">Discover by book</a></li>
+          <li><a href="#study-queue">Study Queue</a></li>
+          <li><a href="#features">About StudyHub</a></li>
+          <li><a href="#contact">Suggest Resource</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-meta">
+        <h3>Project Details</h3>
+        <ul>
+          <li><strong>Course:</strong> PED 379 — Web Programming</li>
+          <!-- METADATA:FOOTER_SECTION:START --><li><strong>Section:</strong> 03</li><!-- METADATA:FOOTER_SECTION:END -->
+          <li><strong>Assignment:</strong> Midterm 2 Project</li>
+          <!-- METADATA:FOOTER_TEAM:START --><li><strong>Team Members:</strong> Meiirzhan Kuantay, Aidar Aubenov, Miras Kadyrkhan</li><!-- METADATA:FOOTER_TEAM:END -->
+          <li><strong>API Source:</strong> <a href="https://openlibrary.org/developers/api" target="_blank" rel="noopener noreferrer">Open Library Public API</a></li>
+          <!-- METADATA:FOOTER_CONTACT:START --><li><strong>Contact:</strong> <a href="mailto:240116027@sdu.edu.kz">240116027@sdu.edu.kz</a></li><!-- METADATA:FOOTER_CONTACT:END -->
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 StudyHub Student Project Team (PED 379). Educational Midterm Prototype.</p>
+      <p>Canva &amp; GitHub submission links documented in <code>README.md</code>.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Tab Navigation (Matches Canva 390px Mobile Reference) -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <a class="mobile-bottom-link is-active" href="#overview">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Home</span>
+    </a>
+    <a class="mobile-bottom-link" href="#study-queue">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>My queue <span class="mobile-queue-pill" id="mobile-queue-count">0</span></span>
+    </a>
+    <a class="mobile-bottom-link" href="#api-explorer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+      </svg>
+      <span>Books</span>
+    </a>
+  </nav>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
